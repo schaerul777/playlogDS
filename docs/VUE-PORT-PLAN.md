@@ -39,10 +39,10 @@ figma.vue.config.json     NEW
 | `docs/brand/tokens.json` | `packages/tokens/tokens.json` | `BRAND.md`, `COMPONENT-SPECS.md` stay in `docs/brand/`. Links and `CLAUDE.md` paths updated. |
 | `docs/brand/tokens.css` | `packages/tokens/tokens.css` | Today it duplicates the token block of `globals.css`. They are already out of sync (globals has `--font-heading`, extra radii, base layer). |
 | `:root`, `.dark`, `@theme inline` (incl. type scale), fonts, `@layer base` in `packages/ui/src/styles/globals.css` | `packages/tokens/theme.css` | Framework-neutral. `globals.css` keeps `@import "tailwindcss"`, `tw-animate-css`, `shadcn/tailwind.css`, `@custom-variant dark`, `@source`, then `@import "@workspace/tokens/theme.css"`. |
-| `packages/ui/src/icons/icon-data.ts`, `extra-icons.ts` | `packages/tokens/icons/` | `packages/ui/src/icons/*` become one-line re-exports so no React import changes. |
+| `packages/ui/src/icons/icon-data.ts` | `packages/tokens/icons/icon-data.ts` | `packages/ui/src/icons/*` become one-line re-exports so no React import changes. |
 | `scripts/check-type-tokens.mjs` paths | updated to the new locations | Same checks. |
 
-Files that would change in the React tree: `packages/ui/src/styles/globals.css`, `packages/ui/src/icons/icon-data.ts`, `packages/ui/src/icons/extra-icons.ts`, `packages/ui/package.json` (workspace dep), `scripts/check-type-tokens.mjs`, `CLAUDE.md`. No component, no `apps/web` file changes.
+Files that would change in the React tree: `packages/ui/src/styles/globals.css`, `packages/ui/src/icons/icon-data.ts`, `packages/ui/package.json` (workspace dep), `scripts/check-type-tokens.mjs`, `CLAUDE.md`. No component, no `apps/web` file changes.
 
 **Proof React output is unchanged** (done before and after the move, on `main` vs the branch): build `apps/web` and compare the emitted CSS and JS bundles byte for byte (`diff -r` of `dist/assets` with hashes normalised, or compare content hashes); if the CSS differs only by rule order, compare computed values for every variable via a script. `git diff --stat` shows only the files listed above.
 

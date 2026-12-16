@@ -261,7 +261,7 @@ Applies to Label, Field, Textarea, Input Group, Combobox, Native Select, Radio G
 
 ## Spinner
 
-- `loader` stroke glyph (three-quarter arc, approved extra glyph), 20 (`--pl-icon-size`), current text color, Tailwind `animate-spin`. Keeps spinning under reduced motion: it is the only loading signal (agreed).
+- `loader` glyph (Tabler `loader-2`, three-quarter arc), 20 (`--pl-icon-size`), current text color, Tailwind `animate-spin`. Keeps spinning under reduced motion: it is the only loading signal (agreed).
 - `role="status"` with `aria-label="Loading"`.
 
 ## Navigation: shared rules
@@ -378,7 +378,7 @@ Source: shadcn/ui AI Elements, Base UI variant (`ui.shadcn.com/docs/ai-elements/
 - Focus: 2px solid `--ring`, 2px offset, on triggers, links, the scroll viewport and the code viewport. Disabled: `--pl-opacity-disabled`. Motion: `--pl-duration-fast`; nothing animates under reduced motion except Spinner.
 - Status is a word or an icon plus colour: icon `loader` (running), `check` (done), `alert-circle` (error), `time` (pending); the title says it too ("Running pnpm build", "Failed to run pnpm lint") (agreed).
 - Streaming: Spinner (16) beside the text, steady text, `aria-busy` on the thread; no shimmer, no gradient, no dots (agreed).
-- New glyphs, drawn as 2px round strokes in `extra-icons.ts`: `stop`, `thumbs-down`, `terminal`, `arrow-up-right` (agreed). Everything else reuses the Playlog set; the file chip media uses `sticky-note`, the empty thread `lightbulb`, the scroll button `chevron-down`.
+- New glyphs (Tabler outline, in `icon-data.ts`): `stop`, `thumbs-down`, `terminal`, `arrow-up-right` (agreed). Everything else reuses the Playlog set; the file chip media uses `sticky-note`, the empty thread `lightbulb`, the scroll button `chevron-down`.
 
 ## Message Scroller
 

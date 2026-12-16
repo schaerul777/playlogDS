@@ -109,12 +109,12 @@ If one of these becomes a brand decision, promote it to a `--pl-` token in `toke
 ## Icons
 
 - Icons come from the `Icon` component only (`@workspace/ui/icons/icon`, `<Icon name="…" />`). No other icon library.
-- The Playlog set is 48 icons on a 24px grid, drawn as filled outline shapes (`fill="currentColor"`, `fill-rule="evenodd"`). Path data lives in `packages/ui/src/icons/icon-data.ts`, generated from the design system; do not edit it by hand.
-- Five stroke glyphs fill gaps in the set (check, chevron-down, chevron-right, close, search): 2px stroke, round caps and joins. Approved extra stroke glyphs in the same style live in `packages/ui/src/icons/extra-icons.ts` (sidebar, plus, trash, more, warning, alert-circle, info, users, loader, and for AI Elements stop, thumbs-down, terminal, arrow-up-right, and for the Calendar chevron-left).
+- The icon set is Tabler Icons (outline, MIT, v3.59.0), 68 glyphs on a 24px grid. Every glyph renders as a 2px stroke with round caps and joins (`fill="none"`, `stroke="currentColor"`). Path data lives in `packages/tokens/icons/icon-data.ts` (shared by React and Vue; `packages/ui/src/icons/icon-data.ts` re-exports it). The license is in `packages/tokens/icons/LICENSE-tabler.md`. Icon names stay the Playlog names (for example `chart-line`, `trend-up`); the Tabler source name is a comment next to each entry.
+- Eight glyphs are close matches, not identical to the earlier Playlog drawings: `pen-tool`, `whiteboard`, `time`, `monitor-play`, `chat-check`, `mail-fast`, `transfer`, `play-circle`. Review them in the playground.
 - Default size 20px in UI, 24px in navigation and empty states.
 - Color follows text: `ink-muted` beside labels, `ink-heading` for emphasis, `on-primary` inside primary buttons.
 - Pair icons with a text label, except universally known actions (close, search), which need an `aria-label`.
-- Missing a glyph? Ask first, then draw it on the same 24px grid as a 2px round stroke and add it to `extra-icons.ts`. Do not mix in another icon library.
+- Missing a glyph? Ask first, then pick the matching Tabler outline icon (same 24px grid, 2px stroke) and add its path data to `icon-data.ts` with its Tabler name as a comment. Do not mix in another icon library.
 
 ## Content
 

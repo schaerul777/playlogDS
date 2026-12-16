@@ -46,7 +46,6 @@
     "./components/*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./icons/icon": "./src/icons/icon.tsx",
-    "./icons/icon-data": "./src/icons/icon-data.ts",
-    "./icons/extra-icons": "./src/icons/extra-icons.ts"
+    "./icons/icon-data": "./src/icons/icon-data.ts"
   }
 }
