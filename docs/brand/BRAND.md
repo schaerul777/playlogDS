@@ -110,7 +110,7 @@ If one of these becomes a brand decision, promote it to a `--pl-` token in `toke
 
 - Icons come from the `Icon` component only (`@workspace/ui/icons/icon`, `<Icon name="…" />`). No other icon library.
 - The icon set is Tabler Icons (outline, MIT, v3.59.0), 68 glyphs on a 24px grid. Every glyph renders as a 2px stroke with round caps and joins (`fill="none"`, `stroke="currentColor"`). Path data lives in `packages/tokens/icons/icon-data.ts` (shared by React and Vue; `packages/ui/src/icons/icon-data.ts` re-exports it). The license is in `packages/tokens/icons/LICENSE-tabler.md`. Icon names stay the Playlog names (for example `chart-line`, `trend-up`); the Tabler source name is a comment next to each entry.
-- Eight glyphs are close matches, not identical to the earlier Playlog drawings: `pen-tool`, `whiteboard`, `time`, `monitor-play`, `chat-check`, `mail-fast`, `transfer`, `play-circle`. Review them in the playground.
+- Five glyphs are close matches, not identical to the earlier Playlog drawings: `whiteboard`, `time`, `chat-check`, `mail-fast`, `transfer`. `pen-tool` (Tabler `vector-bezier-2`), `monitor-play` (`device-tv-old`) and `play-circle` (`circle-play`) were swapped after review.
 - Default size 20px in UI, 24px in navigation and empty states.
 - Color follows text: `ink-muted` beside labels, `ink-heading` for emphasis, `on-primary` inside primary buttons.
 - Pair icons with a text label, except universally known actions (close, search), which need an `aria-label`.

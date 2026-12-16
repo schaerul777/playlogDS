@@ -2,8 +2,7 @@
 // 24x24 grid. Every glyph is a 2px stroke with round caps and joins: render with fill="none" stroke="currentColor"
 // stroke-width="2" stroke-linecap="round" stroke-linejoin="round". Keys are the Playlog icon names; the comment after
 // each entry is the Tabler icon it comes from. To change a glyph, replace its paths with another Tabler outline icon.
-// Close matches (not exact equivalents of the earlier Playlog-drawn set): pen-tool, whiteboard, time, monitor-play,
-// chat-check, mail-fast, transfer, play-circle.
+// Close matches (not exact equivalents of the earlier Playlog-drawn set): whiteboard, time, chat-check, mail-fast, transfer.
 
 export const iconPaths = {
   "alert-circle": ["M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0", "M12 8v4", "M12 16h.01"], // alert-circle
@@ -43,12 +42,12 @@ export const iconPaths = {
   "mail-fast": ["M3 7h3", "M3 11h2", "M9.02 8.801l-.6 6a2 2 0 0 0 1.99 2.199h7.98a2 2 0 0 0 1.99 -1.801l.6 -6a2 2 0 0 0 -1.99 -2.199h-7.98a2 2 0 0 0 -1.99 1.801", "M9.8 7.5l2.982 3.28a3 3 0 0 0 4.238 .202l3.28 -2.982"], // mail-fast
   "mobile": ["M6 5a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-14", "M11 4h2", "M12 17v.01"], // device-mobile
   "monitor": ["M3 5a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-10", "M7 20h10", "M9 16v4", "M15 16v4"], // device-desktop
-  "monitor-play": ["M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4", "M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8"], // video
+  "monitor-play": ["M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9", "M16 3l-4 4l-4 -4", "M15 7v13", "M18 15v.01", "M18 12v.01"], // device-tv-old
   "more": ["M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0", "M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0", "M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"], // dots
   "package": ["M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5", "M12 12l8 -4.5", "M12 12l0 9", "M12 12l-8 -4.5", "M16 5.25l-8 4.5"], // package
-  "pen-tool": ["M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4", "M13.5 6.5l4 4"], // pencil
+  "pen-tool": ["M3 4a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2", "M17 18a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -2", "M7 5l7 0", "M10 19l7 0", "M8 19a1 1 0 1 0 2 0a1 1 0 1 0 -2 0", "M14 5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0", "M7 5.5a5 6.5 0 0 1 5 6.5a5 6.5 0 0 0 5 6.5"], // vector-bezier-2
   "pie-chart": ["M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-6.8a2 2 0 0 1 -2 -2v-7a.9 .9 0 0 0 -1 -.8", "M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a1 1 0 0 1 -1 -1v-4.5"], // chart-pie
-  "play-circle": ["M7 4v16l13 -8l-13 -8"], // player-play
+  "play-circle": ["M9 9.003a1 1 0 0 1 1.517 -.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997a1 1 0 0 1 -1.517 -.86v-5.993", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"], // circle-play
   "plus": ["M12 5l0 14", "M5 12l14 0"], // plus
   "presentation": ["M3 4l18 0", "M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10", "M12 16l0 4", "M9 20l6 0", "M8 12l3 -3l2 2l3 -3"], // presentation
   "refresh": ["M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4", "M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"], // refresh
