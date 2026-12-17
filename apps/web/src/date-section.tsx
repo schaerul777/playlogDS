@@ -6,6 +6,8 @@ import { Calendar } from "@workspace/ui/components/calendar"
 import {
   DatePicker,
   DateRangePicker,
+  DateTimeRangePicker,
+  getDefaultDateTimeRangePresets,
   getDefaultDateRangePresets,
   type DateRange,
 } from "@workspace/ui/components/date-picker"
@@ -213,6 +215,37 @@ function PickerExamples() {
         <Field>
           <FieldLabel htmlFor="dr-empty">Empty</FieldLabel>
           <DateRangePicker id="dr-empty" calendarProps={{ today: TODAY }} />
+        </Field>
+      </div>
+
+      <h3 className="mt-4 text-h4 font-bold text-ink-heading">Apply footer and typed fields</h3>
+      <Caption>
+        The three Lynx modes. Single date and Date range use commit="apply": pick, then press Apply. Date range adds
+        showInputs (START and END, YYYY/MM/DD). Date time range adds the time of day (YYYY/MM/DD HH:mm) and minute presets.
+      </Caption>
+      <div className="grid max-w-3xl gap-6 md:grid-cols-3">
+        <Field>
+          <FieldLabel htmlFor="da-single">Single date</FieldLabel>
+          <DatePicker id="da-single" commit="apply" calendarProps={{ today: TODAY }} />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="da-range">Date range</FieldLabel>
+          <DateRangePicker
+            id="da-range"
+            commit="apply"
+            showInputs
+            presets={presets}
+            placeholder="Select range"
+            calendarProps={{ today: TODAY }}
+          />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor="da-datetime">Date time range</FieldLabel>
+          <DateTimeRangePicker
+            id="da-datetime"
+            presets={getDefaultDateTimeRangePresets(new Date(2026, 10, 19, 14, 30))}
+            calendarProps={{ today: TODAY }}
+          />
         </Field>
       </div>
 

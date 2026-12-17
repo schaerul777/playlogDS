@@ -6,6 +6,8 @@ import { cn } from "@workspace/ui/lib/utils" // Playlog: brand-aware merger
 
 import { Button } from "@workspace/ui/components/button"
 import { Calendar } from "@workspace/ui/components/calendar"
+import { Input } from "@workspace/ui/components/input"
+import { Label } from "@workspace/ui/components/label"
 import { Popover, PopoverContent, PopoverTrigger } from "@workspace/ui/components/popover"
 import { useIsMobile } from "@workspace/ui/hooks/use-mobile"
 import { Icon } from "@workspace/ui/icons/icon" // Playlog: brand icon set
@@ -138,10 +140,118 @@ function DatePickerTrigger({
   )
 }
 
+// Playlog: Lynx import. Apply mode: the picker keeps a draft and commits it with "Apply" in a footer (Clear on the left).
+// `commit="auto"` (default) is the earlier behaviour: pick and it closes.
+type CommitMode = "auto" | "apply"
+
+const pad = (n: number) => String(n).padStart(2, "0")
+
+function formatInput(date: Date | undefined, withTime: boolean) {
+  if (!date) return ""
+  const day = `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}`
+  return withTime ? `${day} ${pad(date.getHours())}:${pad(date.getMinutes())}` : day
+}
+
+// "2026/11/19" or "2026/11/19 14:30" -> Date, or null when it is not a real date.
+function parseInput(text: string, withTime: boolean): Date | null {
+  const m = (withTime ? /^(\d{4})\/(\d{2})\/(\d{2}) (\d{2}):(\d{2})$/ : /^(\d{4})\/(\d{2})\/(\d{2})$/).exec(text.trim())
+  if (!m) return null
+  const [y, mo, d, h = 0, mi = 0] = m.slice(1).map(Number)
+  const date = new Date(y, mo - 1, d, h, mi)
+  const real =
+    date.getFullYear() === y && date.getMonth() === mo - 1 && date.getDate() === d && h < 24 && mi < 60
+  return real ? date : null
+}
+
+function withClock(day: Date, clock: Date | undefined, fallbackH: number, fallbackM: number) {
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), clock?.getHours() ?? fallbackH, clock?.getMinutes() ?? fallbackM)
+}
+
+// START / END text field: typeable, `YYYY/MM/DD` (`YYYY/MM/DD HH:mm` with time), calendar icon at the end.
+function DateTextField({
+  id,
+  label,
+  value,
+  withTime,
+  invalid,
+  onValueChange,
+}: {
+  id: string
+  label: string
+  value: Date | undefined
+  withTime: boolean
+  invalid?: boolean
+  onValueChange: (date: Date | undefined) => void
+}) {
+  const [text, setText] = React.useState(formatInput(value, withTime))
+  // Re-sync from `value` while rendering (calendar pick, preset, Clear) unless the typed text already means the same date.
+  const typed = parseInput(text, withTime)
+  const same = value ? typed?.getTime() === value.getTime() : text === ""
+  if (!same && !(value === undefined && text !== "" && typed === null)) setText(formatInput(value, withTime))
+  const bad = invalid || (text !== "" && parseInput(text, withTime) === null)
+  return (
+    <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+      {/* Playlog: eyebrow-uppercase (12/16, 600, 4%, uppercase), muted-foreground. */}
+      <Label htmlFor={id} className="text-eyebrow font-semibold text-muted-foreground uppercase">
+        {label}
+      </Label>
+      <div className="relative">
+        <Input
+          id={id}
+          value={text}
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder={withTime ? "YYYY/MM/DD HH:mm" : "YYYY/MM/DD"}
+          aria-invalid={bad || undefined}
+          className="pr-9"
+          onChange={(e) => {
+            const next = e.target.value
+            setText(next)
+            if (next === "") onValueChange(undefined)
+            else {
+              const parsed = parseInput(next, withTime)
+              if (parsed) onValueChange(parsed)
+            }
+          }}
+        />
+        <Icon name="calendar" className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      </div>
+    </div>
+  )
+}
+
+// Footer: 1px border above, padding 16, Clear (ghost) on the left, Apply (default) on the right.
+function PickerFooter({
+  canClear,
+  canApply,
+  onClear,
+  onApply,
+}: {
+  canClear: boolean
+  canApply: boolean
+  onClear: () => void
+  onApply: () => void
+}) {
+  return (
+    <div
+      data-slot="date-picker-footer"
+      className="flex items-center justify-between border-t-(length:--pl-border-width) border-border p-4"
+    >
+      <Button type="button" variant="ghost" disabled={!canClear} onClick={onClear}>
+        Clear
+      </Button>
+      <Button type="button" disabled={!canApply} onClick={onApply}>
+        Apply
+      </Button>
+    </div>
+  )
+}
+
 function DatePicker({
   value,
   defaultValue,
   onValueChange,
+  commit = "auto",
   id,
   placeholder = "Select date",
   locale,
@@ -160,13 +270,24 @@ function DatePicker({
   value?: Date
   defaultValue?: Date
   onValueChange?: (date: Date | undefined) => void
+  /** `auto` closes on pick. `apply` keeps a draft and adds a Clear / Apply footer. */
+  commit?: CommitMode
 }) {
   const [date, setDate] = useControllable<Date>(value, defaultValue, onValueChange)
   const [open, setOpen] = React.useState(false)
+  const [draft, setDraft] = React.useState<Date | undefined>(date)
   const format = useFormat(locale, formatDate)
+  const apply = commit === "apply"
+  const shown = apply ? draft : date
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setDraft(date)
+        setOpen(next)
+      }}
+    >
       <DatePickerTrigger
         id={id}
         label={date ? format(date) : undefined}
@@ -179,12 +300,16 @@ function DatePicker({
         className={className}
         {...aria}
       />
-      <PopoverContent className="w-auto p-0" align="start">
+      <PopoverContent className="flex w-auto flex-col gap-0 p-0" align="start">
         <Calendar
           mode="single"
-          selected={date}
-          defaultMonth={date}
+          selected={shown}
+          defaultMonth={shown}
           onSelect={(next) => {
+            if (apply) {
+              setDraft(next)
+              return
+            }
             setDate(next)
             if (next) setOpen(false)
           }}
@@ -193,6 +318,20 @@ function DatePicker({
           {...limits(minDate, maxDate, disabledDates)}
           {...calendarProps}
         />
+        {apply ? (
+          <PickerFooter
+            canClear={!!draft || !!date}
+            canApply={!!draft}
+            onClear={() => {
+              setDraft(undefined)
+              setDate(undefined)
+            }}
+            onApply={() => {
+              setDate(draft)
+              setOpen(false)
+            }}
+          />
+        ) : null}
       </PopoverContent>
     </Popover>
   )
@@ -217,12 +356,37 @@ function getDefaultDateRangePresets(today: Date = new Date()): DateRangePreset[]
   ]
 }
 
-function DateRangePicker({
+// Playlog: Lynx import. Minute-granular shortcuts for the DateTime Range Picker; they end at `now`.
+function getDefaultDateTimeRangePresets(now: Date = new Date()): DateRangePreset[] {
+  const ago = (minutes: number) => () => ({ from: new Date(now.getTime() - minutes * 60_000), to: new Date(now) })
+  return [
+    { label: "Last 30 minutes", range: ago(30) },
+    { label: "Last 1 hour", range: ago(60) },
+    { label: "Last 6 hours", range: ago(6 * 60) },
+    { label: "Last 12 hours", range: ago(12 * 60) },
+    { label: "Last 24 hours", range: ago(24 * 60) },
+    { label: "Last 7 days", range: ago(7 * 24 * 60) },
+    { label: "Last 30 days", range: ago(30 * 24 * 60) },
+  ]
+}
+
+type RangePickerProps = PickerCommon & {
+  value?: DateRange
+  defaultValue?: DateRange
+  onValueChange?: (range: DateRange | undefined) => void
+  /** Optional shortcuts in a column on the left, for example `getDefaultDateRangePresets()`. */
+  presets?: DateRangePreset[]
+}
+
+function RangePickerBase({
+  withTime,
+  commit,
+  showInputs,
   value,
   defaultValue,
   onValueChange,
   id,
-  placeholder = "Select dates",
+  placeholder,
   locale,
   formatDate,
   minDate,
@@ -236,29 +400,45 @@ function DateRangePicker({
   calendarProps,
   presets,
   ...aria
-}: PickerCommon & {
-  value?: DateRange
-  defaultValue?: DateRange
-  onValueChange?: (range: DateRange | undefined) => void
-  /** Optional shortcuts in a column on the left, for example `getDefaultDateRangePresets()`. */
-  presets?: DateRangePreset[]
-}) {
+}: RangePickerProps & { withTime: boolean; commit: CommitMode; showInputs: boolean }) {
   const [range, setRange] = useControllable<DateRange>(value, defaultValue, onValueChange)
   const [open, setOpen] = React.useState(false)
-  const format = useFormat(locale, formatDate)
+  const [draft, setDraft] = React.useState<DateRange | undefined>(range)
+  const uid = React.useId()
+  const dayFormat = useFormat(locale, formatDate)
+  const timeFormat = React.useMemo(
+    () => new Intl.DateTimeFormat(locale?.code ?? "en-GB", { hour: "2-digit", minute: "2-digit", hour12: false }),
+    [locale]
+  )
+  const format = (d: Date) => (withTime && !formatDate ? `${dayFormat(d)}, ${timeFormat.format(d)}` : dayFormat(d))
   const isMobile = useIsMobile()
+  const apply = commit === "apply"
+  const shown = apply ? draft : range
   const label = range?.from
     ? range.to
       ? `${format(range.from)} – ${format(range.to)}`
       : format(range.from)
     : undefined
+  const reversed = !!(draft?.from && draft?.to && draft.from.getTime() > draft.to.getTime())
+  const canApply = !!(draft?.from && draft?.to) && !reversed
+
+  const update = (next: DateRange | undefined) => {
+    if (apply) setDraft(next)
+    else setRange(next)
+  }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setDraft(range)
+        setOpen(next)
+      }}
+    >
       <DatePickerTrigger
         id={id}
         label={label}
-        placeholder={placeholder}
+        placeholder={placeholder ?? "Select dates"}
         size={size}
         invalid={invalid}
         clearable={clearable}
@@ -267,52 +447,119 @@ function DateRangePicker({
         className={className}
         {...aria}
       />
-      <PopoverContent className="flex w-auto flex-row gap-0 p-0" align="start">
-        {presets?.length ? (
-          // Playlog: presets in a column on the left, ghost sm Buttons, a 1px border between them and the calendar.
+      <PopoverContent className="flex w-auto flex-col gap-0 p-0" align="start">
+        <div className="flex flex-row">
+          {presets?.length ? (
+            // Playlog: presets in a column on the left, ghost sm Buttons, a 1px border between them and the calendar.
+            <div
+              data-slot="date-range-presets"
+              className="flex w-40 shrink-0 flex-col gap-1 border-r-(length:--pl-border-width) border-border p-2 max-md:hidden"
+            >
+              {presets.map((preset) => (
+                <Button
+                  key={preset.label}
+                  variant="ghost"
+                  size="sm"
+                  className="justify-start"
+                  onClick={() => {
+                    update(preset.range())
+                    if (!apply) setOpen(false)
+                  }}
+                >
+                  {preset.label}
+                </Button>
+              ))}
+            </div>
+          ) : null}
+          <Calendar
+            mode="range"
+            selected={shown}
+            defaultMonth={shown?.from}
+            numberOfMonths={isMobile ? 1 : 2}
+            onSelect={(next) => {
+              // Playlog: with time, a picked day keeps the clock already typed (start 00:00, end 23:59 by default).
+              const timed =
+                withTime && next
+                  ? {
+                      from: next.from && withClock(next.from, shown?.from, 0, 0),
+                      to: next.to && withClock(next.to, shown?.to, 23, 59),
+                    }
+                  : next
+              update(timed)
+              if (!apply && next?.from && next?.to) setOpen(false)
+            }}
+            locale={locale}
+            autoFocus
+            {...limits(minDate, maxDate, disabledDates)}
+            {...calendarProps}
+          />
+        </div>
+        {showInputs ? (
+          // Playlog: START and END fields on the muted ground, 16 padding and gap, a 1px border above.
           <div
-            data-slot="date-range-presets"
-            className="flex w-40 shrink-0 flex-col gap-1 border-r-(length:--pl-border-width) border-border p-2 max-md:hidden"
+            data-slot="date-range-inputs"
+            className="flex gap-4 border-t-(length:--pl-border-width) border-border bg-muted p-4"
           >
-            {presets.map((preset) => (
-              <Button
-                key={preset.label}
-                variant="ghost"
-                size="sm"
-                className="justify-start"
-                onClick={() => {
-                  setRange(preset.range())
-                  setOpen(false)
-                }}
-              >
-                {preset.label}
-              </Button>
-            ))}
+            <DateTextField
+              id={`${uid}-start`}
+              label="Start"
+              value={shown?.from}
+              withTime={withTime}
+              onValueChange={(from) => update({ from, to: shown?.to })}
+            />
+            <DateTextField
+              id={`${uid}-end`}
+              label="End"
+              value={shown?.to}
+              withTime={withTime}
+              invalid={reversed}
+              onValueChange={(to) => update({ from: shown?.from, to })}
+            />
           </div>
         ) : null}
-        <Calendar
-          mode="range"
-          selected={range}
-          defaultMonth={range?.from}
-          numberOfMonths={isMobile ? 1 : 2}
-          onSelect={(next) => {
-            setRange(next)
-            if (next?.from && next?.to) setOpen(false)
-          }}
-          locale={locale}
-          autoFocus
-          {...limits(minDate, maxDate, disabledDates)}
-          {...calendarProps}
-        />
+        {apply ? (
+          <PickerFooter
+            canClear={!!draft?.from || !!range?.from}
+            canApply={canApply}
+            onClear={() => {
+              setDraft(undefined)
+              setRange(undefined)
+            }}
+            onApply={() => {
+              setRange(draft)
+              setOpen(false)
+            }}
+          />
+        ) : null}
       </PopoverContent>
     </Popover>
   )
 }
 
+function DateRangePicker({
+  commit = "auto",
+  showInputs = false,
+  ...props
+}: RangePickerProps & {
+  /** `auto` closes once both ends are picked. `apply` keeps a draft and adds a Clear / Apply footer. */
+  commit?: CommitMode
+  /** Adds typeable START and END fields (`YYYY/MM/DD`) under the calendar. */
+  showInputs?: boolean
+}) {
+  return <RangePickerBase withTime={false} commit={commit} showInputs={showInputs} {...props} />
+}
+
+// Playlog: Lynx import. Range with a time of day: START / END fields `YYYY/MM/DD HH:mm`, always Clear / Apply.
+function DateTimeRangePicker({ placeholder = "Select range", ...props }: RangePickerProps) {
+  return <RangePickerBase withTime commit="apply" showInputs placeholder={placeholder} {...props} />
+}
+
 export {
   DatePicker,
   DateRangePicker,
+  DateTimeRangePicker,
   DatePickerTrigger,
   getDefaultDateRangePresets,
+  getDefaultDateTimeRangePresets,
 }
 export type { DateRange, DateRangePreset }
