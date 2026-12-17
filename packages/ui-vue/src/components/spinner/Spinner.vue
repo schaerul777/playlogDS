@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Playlog: hand built. COMPONENT-SPECS Spinner: the approved `loader` stroke glyph at 20 (--pl-icon-size) in the
+// Playlog: hand built. COMPONENT-SPECS Spinner: the approved `loader` glyph at 20 (--pl-icon-size) in the
 // current text color, Tailwind animate-spin. It keeps spinning under reduced motion: it is the only loading signal.
 import type { HTMLAttributes } from "vue"
 import { Icon } from "@workspace/ui-vue/icons"

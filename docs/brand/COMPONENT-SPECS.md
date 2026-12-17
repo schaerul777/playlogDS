@@ -261,7 +261,7 @@ Applies to Label, Field, Textarea, Input Group, Combobox, Native Select, Radio G
 
 ## Spinner
 
-- `loader` stroke glyph (three-quarter arc, approved extra glyph), 20 (`--pl-icon-size`), current text color, Tailwind `animate-spin`. Keeps spinning under reduced motion: it is the only loading signal (agreed).
+- `loader` glyph (Remix `loader-4`, three-quarter arc), 20 (`--pl-icon-size`), current text color, Tailwind `animate-spin`. Keeps spinning under reduced motion: it is the only loading signal (agreed).
 - `role="status"` with `aria-label="Loading"`.
 
 ## Navigation: shared rules
@@ -378,7 +378,7 @@ Source: shadcn/ui AI Elements, Base UI variant (`ui.shadcn.com/docs/ai-elements/
 - Focus: 2px solid `--ring`, 2px offset, on triggers, links, the scroll viewport and the code viewport. Disabled: `--pl-opacity-disabled`. Motion: `--pl-duration-fast`; nothing animates under reduced motion except Spinner.
 - Status is a word or an icon plus colour: icon `loader` (running), `check` (done), `alert-circle` (error), `time` (pending); the title says it too ("Running pnpm build", "Failed to run pnpm lint") (agreed).
 - Streaming: Spinner (16) beside the text, steady text, `aria-busy` on the thread; no shimmer, no gradient, no dots (agreed).
-- New glyphs, drawn as 2px round strokes in `extra-icons.ts`: `stop`, `thumbs-down`, `terminal`, `arrow-up-right` (agreed). Everything else reuses the Playlog set; the file chip media uses `sticky-note`, the empty thread `lightbulb`, the scroll button `chevron-down`.
+- New glyphs (Remix, in `icon-data.ts`): `stop`, `thumbs-down`, `terminal`, `arrow-up-right` (agreed). Everything else reuses the Playlog set; the file chip media uses `sticky-note`, the empty thread `lightbulb`, the scroll button `chevron-down`.
 
 ## Message Scroller
 
@@ -538,7 +538,7 @@ Calendar, Date Picker and Date Range Picker. The Calendar is the shadcn Calendar
 ## Calendar
 
 - No fill, border or shadow of its own: it sits in a Popover (`popover`) or a Card (`card`), padding 16.
-- Header: height 40; month and year 14/20 semibold `foreground`, centred; the previous and next arrows are Button `ghost` `icon-sm` (32) with the `chevron-left` and `chevron-right` glyphs at 16 and the library's own accessible names ("Go to the previous month"). `chevron-left` is a new glyph: a 2px round stroke, the mirror of `chevron-right` (agreed). Arrows only by default (agreed).
+- Header: height 40; month and year 14/20 semibold `foreground`, centred; the previous and next arrows are Button `ghost` `icon-sm` (32) with the `chevron-left` and `chevron-right` glyphs at 16 and the library's own accessible names ("Go to the previous month"). `chevron-left` is the mirror of `chevron-right` (agreed). Arrows only by default (agreed).
 - Weekday row: height 32, 12/16 medium `muted-foreground`, short names. Week starts on Monday, `weekStartsOn` is a prop (agreed). Week numbers off by default (`showWeekNumber`), column 40 wide, 12/16 `muted-foreground` (agreed).
 - Day cell 40×40 (agreed), no column gap, 4 between weeks, radius 4 (control height 40). 14/20 regular `foreground`, tabular numerals. Built on Button `ghost` `icon` (hover `accent`).
 - Selected: `primary` fill with `primary-foreground` text (Green with Dark Blue text in dark mode) (agreed). Today: a 1px `primary` inner border and 600 weight, no fill; if today is also selected it is simply filled (agreed). Hover: `accent`. Focus: the 2px ring, 2px offset, above its neighbours.

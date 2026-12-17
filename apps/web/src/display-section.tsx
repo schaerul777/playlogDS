@@ -36,6 +36,19 @@ import {
   TableRow,
 } from "@workspace/ui/components/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@workspace/ui/components/tooltip"
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@workspace/ui/components/carousel"
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@workspace/ui/components/resizable"
+import { Toaster as BaseToaster, toast as baseToast } from "@workspace/ui/components/toast"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -397,6 +410,68 @@ function AspectRatioExample() {
   )
 }
 
+function CarouselExample() {
+  return (
+    <Section title="Carousel">
+      <div className="px-12">
+        <Carousel className="w-full max-w-sm">
+          <CarouselContent>
+            {[1, 2, 3, 4].map((n) => (
+              <CarouselItem key={n}>
+                <div className="flex aspect-video items-center justify-center rounded-lg bg-card text-h3 font-bold text-card-foreground ring-1 ring-border">
+                  {n}
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </div>
+    </Section>
+  )
+}
+
+function ResizableExample() {
+  return (
+    <Section title="Resizable">
+      <ResizablePanelGroup
+        orientation="horizontal"
+        className="max-w-md rounded-lg border border-border"
+      >
+        <ResizablePanel defaultSize={50}>
+          <div className="flex h-32 items-center justify-center text-body-sm">One</div>
+        </ResizablePanel>
+        <ResizableHandle withHandle />
+        <ResizablePanel defaultSize={50}>
+          <div className="flex h-32 items-center justify-center text-body-sm">Two</div>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </Section>
+  )
+}
+
+function ToastBaseExample() {
+  return (
+    <Section title="Toast (Base UI)">
+      <BaseToaster />
+      <div className="flex flex-wrap gap-2">
+        {(["success", "info", "warning", "error"] as const).map((type) => (
+          <Button
+            key={type}
+            variant="outline"
+            onClick={() =>
+              baseToast.add({ type, title: `${type} toast`, description: "Status is icon plus words." })
+            }
+          >
+            {type}
+          </Button>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
 export function DisplaySection() {
   return (
     <>
@@ -409,6 +484,9 @@ export function DisplaySection() {
       <HoverCardExample />
       <ScrollAreaExample />
       <AspectRatioExample />
+      <CarouselExample />
+      <ResizableExample />
+      <ToastBaseExample />
     </>
   )
 }

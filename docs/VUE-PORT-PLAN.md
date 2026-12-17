@@ -39,10 +39,10 @@ figma.vue.config.json     NEW
 | `docs/brand/tokens.json` | `packages/tokens/tokens.json` | `BRAND.md`, `COMPONENT-SPECS.md` stay in `docs/brand/`. Links and `CLAUDE.md` paths updated. |
 | `docs/brand/tokens.css` | `packages/tokens/tokens.css` | Today it duplicates the token block of `globals.css`. They are already out of sync (globals has `--font-heading`, extra radii, base layer). |
 | `:root`, `.dark`, `@theme inline` (incl. type scale), fonts, `@layer base` in `packages/ui/src/styles/globals.css` | `packages/tokens/theme.css` | Framework-neutral. `globals.css` keeps `@import "tailwindcss"`, `tw-animate-css`, `shadcn/tailwind.css`, `@custom-variant dark`, `@source`, then `@import "@workspace/tokens/theme.css"`. |
-| `packages/ui/src/icons/icon-data.ts`, `extra-icons.ts` | `packages/tokens/icons/` | `packages/ui/src/icons/*` become one-line re-exports so no React import changes. |
+| `packages/ui/src/icons/icon-data.ts` | `packages/tokens/icons/icon-data.ts` | `packages/ui/src/icons/*` become one-line re-exports so no React import changes. |
 | `scripts/check-type-tokens.mjs` paths | updated to the new locations | Same checks. |
 
-Files that would change in the React tree: `packages/ui/src/styles/globals.css`, `packages/ui/src/icons/icon-data.ts`, `packages/ui/src/icons/extra-icons.ts`, `packages/ui/package.json` (workspace dep), `scripts/check-type-tokens.mjs`, `CLAUDE.md`. No component, no `apps/web` file changes.
+Files that would change in the React tree: `packages/ui/src/styles/globals.css`, `packages/ui/src/icons/icon-data.ts`, `packages/ui/package.json` (workspace dep), `scripts/check-type-tokens.mjs`, `CLAUDE.md`. No component, no `apps/web` file changes.
 
 **Proof React output is unchanged** (done before and after the move, on `main` vs the branch): build `apps/web` and compare the emitted CSS and JS bundles byte for byte (`diff -r` of `dist/assets` with hashes normalised, or compare content hashes); if the CSS differs only by rule order, compare computed values for every variable via a script. `git diff --stat` shows only the files listed above.
 
@@ -86,6 +86,7 @@ Legend: ✅ exists in shadcn-vue under the same name; ➕ exists with a differen
 | Input OTP | ➕ Input OTP and Pin Input | Input OTP may use `vue-input-otp` (0.4.0) **(verify)**; Pin Input is Reka only |
 | Drawer | ✅ | `vaul-vue` (0.4.1) **(verify)** |
 | Sonner / Toast | ✅ | `vue-sonner` (2.0.9 on npm). Its npm metadata lists Nuxt as a peer, so check this before adding |
+| React Base UI Toast (`toast.tsx`) | Vue uses Sonner | Decision: Vue keeps `vue-sonner` as its toast. shadcn-vue has no toast item, and the Base UI toast API has no Reka equivalent. Carousel and Resizable are ported. |
 | Chart (Bar, Line, Area, Pie, Donut, ChartPanel, ChartFrame, tooltip) | ➕ one "Chart" component | React uses Recharts. Vue needs a different lib (shadcn-vue's Chart is Unovis-based **(verify)**, `@unovis/vue` 1.8.1; `vue-chrts` 2.2.4 is another candidate). The Playlog chart specs (series colors, legend interactions, Indonesian number formats) must be rebuilt on top |
 | Code Block | ✅ | `shiki` (already a React dep) |
 | Attachment, Bubble, Marker, Message, Message Scroller, Trace | ✅ | none expected |

@@ -3,7 +3,7 @@ import { cn } from "@workspace/ui/lib/utils" // Playlog: brand-aware merger
 
 import { Icon } from "@workspace/ui/icons/icon" // Playlog: brand icon set
 
-// Playlog: COMPONENT-SPECS Spinner. The approved `loader` stroke glyph at 20 (--pl-icon-size) in the current
+// Playlog: COMPONENT-SPECS Spinner. The approved `loader` glyph at 20 (--pl-icon-size) in the current
 // text color, Tailwind animate-spin. It keeps spinning under reduced motion: it is the only loading signal.
 function Spinner({
   className,

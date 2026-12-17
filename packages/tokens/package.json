@@ -7,7 +7,6 @@
     "./theme.css": "./theme.css",
     "./tokens.css": "./tokens.css",
     "./tokens.json": "./tokens.json",
-    "./icons/icon-data": "./icons/icon-data.ts",
-    "./icons/extra-icons": "./icons/extra-icons.ts"
+    "./icons/icon-data": "./icons/icon-data.ts"
   }
 }

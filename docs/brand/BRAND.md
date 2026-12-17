@@ -109,12 +109,12 @@ If one of these becomes a brand decision, promote it to a `--pl-` token in `toke
 ## Icons
 
 - Icons come from the `Icon` component only (`@workspace/ui/icons/icon`, `<Icon name="…" />`). No other icon library.
-- The Playlog set is 48 icons on a 24px grid, drawn as filled outline shapes (`fill="currentColor"`, `fill-rule="evenodd"`). Path data lives in `packages/ui/src/icons/icon-data.ts`, generated from the design system; do not edit it by hand.
-- Five stroke glyphs fill gaps in the set (check, chevron-down, chevron-right, close, search): 2px stroke, round caps and joins. Approved extra stroke glyphs in the same style live in `packages/ui/src/icons/extra-icons.ts` (sidebar, plus, trash, more, warning, alert-circle, info, users, loader, and for AI Elements stop, thumbs-down, terminal, arrow-up-right, and for the Calendar chevron-left).
+- The icon set is Remix Icon (v4.9.1), 68 glyphs on a 24px grid. Glyphs are filled paths (`fill="currentColor"`, no stroke), so line weight scales with the rendered size (about 2px at 24, 1.67 at 20, 1.33 at 16). Every glyph has two drawings: `line` (outline, the default) and `fill` (solid), chosen with `<Icon name="…" filled />` for the active or selected state (for example a pressed thumbs-up, a starred item). Path data lives in `packages/tokens/icons/icon-data.ts` (shared by React and Vue; `packages/ui/src/icons/icon-data.ts` re-exports it). The license is in `packages/tokens/icons/LICENSE-remixicon.md` (Remix Icon License v1.0: fine inside a UI library or design system, not as a standalone icon pack; keep the license file with the data). Icon names stay the Playlog names (for example `chart-line`, `trend-up`); the Remix source name is a comment next to each entry (`<name>-line` and `<name>-fill`).
+- Close matches, not identical to the earlier drawings (pending review): `whiteboard` (`artboard`), `time` (`hourglass`), `mail-fast` (`mail-send`), `transfer` (`arrow-left-right`), `monitor-play` (`tv-2`), `monitor` (`computer`), `trend-up` (`stock`), `sidebar` (`layout-left`) and `package` (`box-3`).
 - Default size 20px in UI, 24px in navigation and empty states.
 - Color follows text: `ink-muted` beside labels, `ink-heading` for emphasis, `on-primary` inside primary buttons.
 - Pair icons with a text label, except universally known actions (close, search), which need an `aria-label`.
-- Missing a glyph? Ask first, then draw it on the same 24px grid as a 2px round stroke and add it to `extra-icons.ts`. Do not mix in another icon library.
+- Missing a glyph? Ask first, then pick the matching Remix Icon (`-line` and `-fill`, same 24px grid) and add both paths to `icon-data.ts` with the Remix name as a comment. Add icons only when a component needs them. Do not mix in another icon library.
 
 ## Content
 

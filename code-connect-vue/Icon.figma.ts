@@ -4,8 +4,8 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 
-// Every glyph is a variant of one set; `name` maps 1:1 to the Icon `name` prop (67 glyphs: 48 filled,
-// 5 design-system strokes and 14 approved extra strokes). Size and colour come from the parent component in code.
+// Every glyph is a variant of one set; `name` maps 1:1 to the Icon `name` prop (68 glyphs, Remix Icon).
+// `filled` is the solid drawing for the active state. Size and colour come from the parent component in code.
 const name = instance.getEnum('name', {
   close: 'close',
   'chevron-down': 'chevron-down',
@@ -29,6 +29,7 @@ const name = instance.getEnum('name', {
   presentation: 'presentation',
   basket: 'basket',
   tv: 'tv',
+  monitor: 'monitor',
   'pie-chart': 'pie-chart',
   browser: 'browser',
   clock: 'clock',
@@ -76,8 +77,11 @@ const name = instance.getEnum('name', {
   'arrow-up-right': 'arrow-up-right',
 })
 
+// `filled` is a variant property (false | true): the solid drawing, used for the active or selected state.
+const filled = instance.getEnum('filled', { false: '', true: ' filled' })
+
 export default {
-  example: figma.code`<Icon name="${name}" />`,
+  example: figma.code`<Icon name="${name}"${filled} />`,
   imports: ['import { Icon } from "@workspace/ui-vue/icons"'],
   id: 'icon',
   metadata: { nestable: true },
