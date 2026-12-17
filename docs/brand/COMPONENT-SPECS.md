@@ -743,3 +743,25 @@ Starting point (checked 20 Nov 2026): the shadcn Chart wrapper is already in the
 - Legends list series in the order of `config` (Recharts sorts them alphabetically unless told not to).
 
 - Interactive legend: `useSeriesVisibility`, `InteractiveLegend` and `legendItems` in `chart-utils.tsx`; `interactiveLegend` (default on) on `BarChart`, `LineChart`, `AreaChart` and `PieChart`.
+
+## Tree Select
+
+A composition (shadcn has no registry item for it): Input Group search, an "All" row and a tree of Checkbox rows. Built for filter panels such as regions (province, city, district). Values the brand does not define were extrapolated on the 4px grid with tokens and are marked "(extrapolated)".
+
+- Surface: none of its own. It sits in a Popover (`w-96 p-0`) or a Card. `TreeSelectFooter` adds the Apply footer: 1px `border` above, padding 12 16, summary left (14/20 `muted-foreground`), Cancel (Button `ghost`) and the action (Button `default`) right, as the Date Picker `apply` footer. The playground keeps a draft while the popover is open and discards it on Cancel.
+- Search: Input Group (40 high, `search` icon), padding 12 12 8.
+- Tree: padding 0 8 8, 2 between rows, max height 320 (extrapolated), then it scrolls.
+- Row: height 36 (extrapolated, fits the 18px box), radius 2 as menu items, gap 10, 14/20 `foreground`. Hover `accent` (surface-hover). Indent 12 + 24 per level (extrapolated). Truncates long labels.
+- Branch row: `chevron-right` 16 `muted-foreground`, rotated 90° when open at `--pl-duration-fast`. Leaves keep the 16px slot empty so boxes align.
+- Checkbox: the Checkbox component. A branch whose leaves are partly selected is indeterminate (`subtract` icon, `primary` fill, as checked). Ticking a branch selects all its leaves.
+- Count: right aligned, 14/20 `muted-foreground`, tabular numbers, `en-US` grouping (`26,317`). A branch without its own count shows the sum of its children.
+- "Only": on hover or keyboard focus the count is replaced by "Only", 14/20 semibold `ink-heading` (blue on light, white on dark; the brand blue passes on `surface-hover`, plain `primary` does not), underline on hover. It selects just that row and its leaves. Cross-fade at `--pl-duration-fast`.
+- "All" row: first row, radio look (18px circle, 6px dot, as Radio Group). Selected while nothing else is: `surface-selected` fill, `ink-heading` semibold. Choosing it clears the selection. The value is the list of selected leaf values; an empty list means all.
+- Search filters by label, keeps the parents of every match, opens all branches and hides the "All" row. Empty: "No results" 14/20 `muted-foreground`, centred, padding 8 12.
+- Focus: roving tabindex on the rows (the tree is one Tab stop); the 2px `--ring` outline is drawn inside the row so the scroll area does not clip it.
+- Keyboard (WAI-ARIA tree): ArrowUp and ArrowDown move (ArrowDown from the search field enters the tree, ArrowUp from the first row returns), Home and End, ArrowRight opens or enters a branch, ArrowLeft closes it or goes to the parent, Space and Enter toggle, `O` selects only the row.
+- Roles: `tree` (multiselectable), `treeitem` with `aria-level`, `aria-expanded` and `aria-checked` (`mixed` for partial). The checkbox, chevron and "Only" buttons are out of the tab order (the row carries the semantics); "Only" has `aria-label="Only <name>"`.
+- Checkbox change: `indeterminate` support was added to Checkbox (styles and the `subtract` glyph). Variant and size names are unchanged.
+- Figma (Components page, right of the other sets): `TreeSelectAllRow` (`selected`, `state` default | hover, text `label`, `count`), `TreeSelectRow` (`checked` false | mixed | true, `state` default | hover | focus, `branch` none | closed | open, text `label`, `count`; hover and focus show "Only"; indent by overriding the instance left padding), `TreeSelectFooter` (text `summary`) and the `TreeSelect` panel (boolean `searchable`, `footer`). Checkbox gains `checked=mixed` (5 states, `subtract` icon), and Icon gains `name=subtract`. All bound to existing variables and text styles; no new variables.
+- Code Connect (React): `TreeSelect`, `TreeSelectFooter`, and `Checkbox` maps `checked=mixed` to `indeterminate`. The rows have no template (drawn from `options`).
+- Vue: not ported yet (the Vue Checkbox has no `indeterminate` style either).

@@ -140,6 +140,7 @@ import { AgentSection } from "@/agent-section"
 import { ChartsSection } from "@/charts-section"
 import { ControlsSection } from "@/controls-section"
 import { DateSection } from "@/date-section"
+import { TreeSelectSection } from "@/tree-select-section"
 
 import { useTheme } from "@/components/theme-provider"
 
@@ -268,6 +269,7 @@ function Showcase({ label, className }: { label: string; className?: string }) {
       <ChartsSection />
       <ControlsSection />
       <DateSection />
+      <TreeSelectSection />
     </main>
   )
 }
