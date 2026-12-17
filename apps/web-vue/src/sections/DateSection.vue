@@ -3,7 +3,7 @@ import type { DateValue } from "@internationalized/date"
 import { ref, shallowRef } from "vue"
 import { CalendarDate } from "@internationalized/date"
 import { Calendar, RangeCalendar } from "@workspace/ui-vue/components/calendar"
-import { DatePicker, DateRangePicker, getDefaultDateRangePresets } from "@workspace/ui-vue/components/date-picker"
+import { DatePicker, DateRangePicker, DateTimeRangePicker, getDefaultDateRangePresets, getDefaultDateTimeRangePresets } from "@workspace/ui-vue/components/date-picker"
 import type { DateRange } from "@workspace/ui-vue/components/date-picker"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@workspace/ui-vue/components/field"
 
@@ -24,6 +24,7 @@ const date = ref<Date | undefined>()
 const reportRange = ref<DateRange | undefined>({ from: new Date(2026, 10, 13), to: new Date(2026, 10, 19) })
 const invalidDate = ref<Date | undefined>()
 const presets = getDefaultDateRangePresets(TODAY_DATE)
+const timePresets = getDefaultDateTimeRangePresets(new Date(2026, 10, 19, 14, 30))
 const idLabels = { previous: "Bulan sebelumnya", next: "Bulan berikutnya" }
 const card = "w-fit rounded-lg border-(length:--pl-border-width) border-border bg-card"
 </script>
@@ -171,6 +172,34 @@ const card = "w-fit rounded-lg border-(length:--pl-border-width) border-border b
       <Field>
         <FieldLabel for="dr-empty">Empty</FieldLabel>
         <DateRangePicker id="dr-empty" :calendar-props="{ today: TODAY }" data-specimen="range-empty" />
+      </Field>
+    </div>
+
+    <h3 class="mt-4 text-h4 font-bold text-ink-heading">Apply footer and typed fields</h3>
+    <p class="text-caption text-muted-foreground">
+      The three Lynx modes. Single date and Date range use commit="apply": pick, then press Apply. Date range adds
+      show-inputs (START and END, YYYY/MM/DD). Date time range adds the time of day (YYYY/MM/DD HH:mm) and minute presets.
+    </p>
+    <div class="grid max-w-3xl gap-6 md:grid-cols-3">
+      <Field>
+        <FieldLabel for="da-single">Single date</FieldLabel>
+        <DatePicker id="da-single" commit="apply" :calendar-props="{ today: TODAY }" data-specimen="apply-single" />
+      </Field>
+      <Field>
+        <FieldLabel for="da-range">Date range</FieldLabel>
+        <DateRangePicker
+          id="da-range"
+          commit="apply"
+          show-inputs
+          :presets="presets"
+          placeholder="Select range"
+          :calendar-props="{ today: TODAY }"
+          data-specimen="apply-range"
+        />
+      </Field>
+      <Field>
+        <FieldLabel for="da-datetime">Date time range</FieldLabel>
+        <DateTimeRangePicker id="da-datetime" :presets="timePresets" :calendar-props="{ today: TODAY }" data-specimen="apply-datetime" />
       </Field>
     </div>
   </section>
