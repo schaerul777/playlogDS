@@ -572,7 +572,7 @@ Imported from the Lynx "Date / Time Picker" reference (three modes: Single Date,
 - Date Time Range Picker (`DateTimeRangePicker`): Date Range Picker with `commit="apply"` and `showInputs` always on, fields `YYYY/MM/DD HH:mm`. A picked day keeps the typed time (start 00:00, end 23:59 by default). The trigger value reads `19 Nov 2026, 14:30 – 20 Nov 2026, 09:00`. Minute presets in the column on the left: `getDefaultDateTimeRangePresets()` (Last 30 minutes, Last 1 hour, Last 6 hours, Last 12 hours, Last 24 hours, Last 7 days, Last 30 days), ending at the current time.
 - Choice made on import: presets stay on the left, as in Date Range Picker (Lynx has them on the right). Calendar stays Monday first, 40 high cells and Playlog's selected and range colors (Lynx uses a near-black selection). The Lynx mode switcher is not a component: it was a demo control.
 - Figma: `DatePicker` gains `commit`; `DateRangePicker` gains `commit` and `showInputs`; new `DateTimeRangePicker` (`open`), and helper components `DateTextField` (`type`: date | datetime), `DateRangeInputs` (`type`), `DatePickerFooter` (`canApply`). The popover content is the `PopoverContent` slot; no new variables or text styles.
-- Vue (`packages/ui-vue`) is not updated yet; it follows in a later batch.
+- Vue (`packages/ui-vue`): ported with the same prop names (`commit`, `show-inputs` in templates), `DateTimeRangePicker` and `getDefaultDateTimeRangePresets()`. Checks in `docs/vue-compare/README.md`, batch 21.
 
 ## Date: small screens
 

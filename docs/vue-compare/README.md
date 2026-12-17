@@ -907,3 +907,40 @@ Every element (position, size, 23 computed styles, role, label), transitions off
 ### Also fixed
 
 The console warning "Extraneous non-props attributes (data-slot)" for `DrawerRoot` and `DrawerPortal` (batch 14). Both render no DOM root (a fragment and a teleport), so the attribute never reached the page; it is removed and nothing read it. The page now loads with no Vue warnings.
+
+# Batch 21: Date pickers, Apply footer, typed fields and Date Time Range Picker
+
+Port of React commit `ad109e3` (Lynx import). Specimens in `apps/web-vue/src/sections/DateSection.vue` and the React harness, section "Apply footer and typed fields": Single date (`commit="apply"`), Date range (`commit="apply"`, `show-inputs`, presets), Date time range (presets with a fixed `now` of 19 Nov 2026 14:30). Code Connect templates: `DatePicker`, `DateRangePicker` updated and `DateTimeRangePicker` (node `273-4462`) added in `code-connect-vue/` (parsed with `pnpm exec figma connect parse`, not published).
+
+## What was built
+
+- `DatePicker`: `commit` (`auto` default | `apply`). `DateRangePicker`: `commit` and `show-inputs`. New `DateTimeRangePicker` (always Apply and typed fields `YYYY/MM/DD HH:mm`, a picked day keeps the typed time, start 00:00 and end 23:59 by default, trigger text `19 Nov 2026, 14:30 – 20 Nov 2026, 09:00`) and `getDefaultDateTimeRangePresets()`. All exported from `date-picker/index.ts`. New props default to the old behavior.
+- Internal parts (not exported): `RangePickerBase.vue` (the shared body of the two range pickers), `DateTextField.vue`, `PickerFooter.vue`. Helpers `formatInput`, `parseInput`, `withClock` live in `utils.ts`. No new dependency.
+
+## Pixel check
+
+Open popovers of the three new specimens, light and dark: for the popover box, footer and its two Buttons, the START / END band, labels, inputs, calendar icons, the presets column and its Buttons I compared the position inside the popover, size and 19 computed styles (padding, gap, border, radius, colors, font, line height, letter spacing, text transform, opacity, shadow, cursor): **0 differences** in 3 of 3, light and dark (two values differed only because the popover was caught mid-fade and a trigger border mid-transition).
+
+## Behavior check
+
+| Behavior | React (Base UI) | Vue (Reka UI) |
+|---|---|---|
+| Apply and Clear disabled while the draft is empty; Apply enabled once both ends exist | yes | yes |
+| Picking days fills START and END; typing a valid date or time updates the calendar; a picked day keeps the typed clock | yes | yes |
+| Start 00:00 and end 23:59 by default | yes | yes |
+| Closing without Apply (Escape) discards the draft; focus returns to the trigger | by code (not run) | yes |
+| Apply sets the value, closes, and the trigger reads `16 Nov 2026, 10:00 – 18 Nov 2026, 09:00` | yes | yes |
+| Start after end: END border invalid, Apply disabled | yes | yes |
+| A preset fills the draft and keeps the popover open (Apply mode); Clear empties draft and value and keeps it open | yes | yes |
+
+## Differences found
+
+1. **First click on a range (Reka).** Base UI's calendar (react-day-picker) reports `from` and `to` as the same day after the first click, so in Apply mode the draft is already a one-day range and Apply is enabled. Reka reports only `start`; the draft is partial until the second click (click the same day twice for a one-day range). The Vue range picker already behaved like this in `auto` mode (difference 10 of batch 15). **Needs a decision: accepted for now.**
+2. **Click on a complete range (Reka).** react-day-picker moves the nearest end (12 to 20, click 16: from stays, to becomes 16). Reka starts a new range (start 16, end empty). Same decision as above.
+3. **Typed text while a value exists (React finding, not a library difference).** The React `DateTextField` puts the formatted text back on every render when the value is set and the typed text is not a valid date, so a field that holds a date cannot be edited by deleting characters (a full valid date typed or pasted works). Vue keeps the typed text and marks it invalid until it is a real date. Not changed in React.
+4. **Start after end on the calendar.** React draws nothing for a backwards range; Vue draws the flipped range (the value stays as typed and Apply stays disabled).
+5. **Day names and state attributes** are as in batch 15 (`data-state`, `role="application"` on the Reka grids).
+
+## Not verified
+
+- Touch, one month on narrow screens with the typed fields (not checked at 360 px), a screen reader, `locale` other than `en-GB` and `id-ID` with the time fields, controlled `v-model` with `commit="apply"` changed from outside while the popover is open, and the exit fade timing (measured with a throttled pane).
