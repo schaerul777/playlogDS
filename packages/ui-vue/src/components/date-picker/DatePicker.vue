@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { DateValue } from "reka-ui"
-import type { DateMatcher } from "./utils"
+import type { CommitMode, DateMatcher } from "./utils"
 import { computed, ref, toRef, useAttrs } from "vue"
 import { Calendar } from "@workspace/ui-vue/components/calendar"
 import { Popover, PopoverContent } from "@workspace/ui-vue/components/popover"
 import DatePickerTrigger from "./DatePickerTrigger.vue"
+import PickerFooter from "./PickerFooter.vue"
 import { fromCalendarDate, matchesDate, toCalendarDate, useDateFormat } from "./utils"
 
 defineOptions({ inheritAttrs: false })
@@ -14,6 +15,8 @@ const props = withDefaults(
   defineProps<{
     modelValue?: Date
     defaultValue?: Date
+    /** `auto` closes on pick. `apply` keeps a draft and adds a Clear / Apply footer. */
+    commit?: CommitMode
     id?: string
     placeholder?: string
     /** BCP 47 tag, for example `id-ID`. Month and day names, and the value format. */
@@ -34,7 +37,7 @@ const props = withDefaults(
     /** Passed to the Calendar (for example `today`, `isDateUnavailable`, `labels`). */
     calendarProps?: Record<string, unknown>
   }>(),
-  { modelValue: undefined, defaultValue: undefined, placeholder: "Select date", disabled: undefined, invalid: undefined, clearable: undefined, size: "default" },
+  { modelValue: undefined, defaultValue: undefined, commit: "auto", placeholder: "Select date", disabled: undefined, invalid: undefined, clearable: undefined, size: "default" },
 )
 const emit = defineEmits<{ "update:modelValue": [date: Date | undefined] }>()
 const attrs = useAttrs()
@@ -48,11 +51,31 @@ function setDate(next: Date | undefined) {
 const open = ref(false)
 const format = useDateFormat(toRef(() => props.locale), toRef(() => props.formatDate))
 
-const model = computed(() => (date.value ? toCalendarDate(date.value) : undefined))
+// Playlog: apply mode keeps a draft while the popover is open; closing without Apply discards it.
+const apply = computed(() => props.commit === "apply")
+const draft = ref<Date | undefined>(date.value)
+function onOpenChange(next: boolean) {
+  if (next) draft.value = date.value
+  open.value = next
+}
+const shown = computed(() => (apply.value ? draft.value : date.value))
+const model = computed(() => (shown.value ? toCalendarDate(shown.value) : undefined))
 function onSelect(value: DateValue | undefined) {
   const next = value ? fromCalendarDate(value) : undefined
+  if (apply.value) {
+    draft.value = next
+    return
+  }
   setDate(next)
   if (next) open.value = false
+}
+function onClear() {
+  draft.value = undefined
+  setDate(undefined)
+}
+function onApply() {
+  setDate(draft.value)
+  open.value = false
 }
 function isDisabled(day: DateValue) {
   const d = fromCalendarDate(day)
@@ -61,7 +84,7 @@ function isDisabled(day: DateValue) {
 </script>
 
 <template>
-  <Popover v-model:open="open">
+  <Popover :open="open" @update:open="onOpenChange">
     <DatePickerTrigger
       v-bind="attrs"
       :id="id"
@@ -74,7 +97,7 @@ function isDisabled(day: DateValue) {
       :class="props.class"
       @clear="setDate(undefined)"
     />
-    <PopoverContent class="w-auto p-0" align="start">
+    <PopoverContent class="flex w-auto flex-col gap-0 p-0" align="start">
       <Calendar
         :model-value="model"
         :default-placeholder="model"
@@ -86,6 +109,7 @@ function isDisabled(day: DateValue) {
         v-bind="calendarProps"
         @update:model-value="onSelect"
       />
+      <PickerFooter v-if="apply" :can-clear="!!draft || !!date" :can-apply="!!draft" @clear="onClear" @apply="onApply" />
     </PopoverContent>
   </Popover>
 </template>
