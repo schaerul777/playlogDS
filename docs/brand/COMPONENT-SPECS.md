@@ -563,6 +563,17 @@ Calendar, Date Picker and Date Range Picker. The Calendar is the shadcn Calendar
 - Two months side by side from `md`, one month below; 16 between months. The popover closes once both ends are chosen (agreed).
 - Presets (Today, Last 7 days, Last 30 days, This month): optional `presets` prop, Buttons `ghost` `sm` in a column on the left, separated by a 1px `border` (agreed).
 
+## Date: Apply footer, typed fields and Date Time Range Picker (Lynx import)
+
+Imported from the Lynx "Date / Time Picker" reference (three modes: Single Date, Date Range, DateTime Range). Restyled with Playlog tokens; the public props of Date Picker and Date Range Picker are unchanged, new props default to the old behaviour. Values the Lynx design set that Playlog already defines (radius, colors, type, spacing) use the Playlog value, not Lynx's.
+
+- `commit` (`auto` | `apply`, default `auto`) on Date Picker and Date Range Picker. `apply` keeps a draft while the popover is open and adds a footer: 1px `border` above, padding 16, Clear (Button `ghost`) on the left, Apply (Button `default`) on the right. Apply is disabled until the draft is complete (and, for ranges, start is not after end). Clear empties the draft and the value and keeps the popover open. Closing without Apply discards the draft.
+- `showInputs` on Date Range Picker: START and END fields under the calendar, `YYYY/MM/DD`, in a band on `muted` with a 1px `border` above, padding 16, gap 16. Labels use `eyebrow-uppercase` in `muted-foreground`. Fields are Input with a `calendar` icon 16 at the end; typeable, a bad date shows the invalid border (`danger-text`). Picking days on the calendar fills the fields and the reverse.
+- Date Time Range Picker (`DateTimeRangePicker`): Date Range Picker with `commit="apply"` and `showInputs` always on, fields `YYYY/MM/DD HH:mm`. A picked day keeps the typed time (start 00:00, end 23:59 by default). The trigger value reads `19 Nov 2026, 14:30 – 20 Nov 2026, 09:00`. Minute presets in the column on the left: `getDefaultDateTimeRangePresets()` (Last 30 minutes, Last 1 hour, Last 6 hours, Last 12 hours, Last 24 hours, Last 7 days, Last 30 days), ending at the current time.
+- Choice made on import: presets stay on the left, as in Date Range Picker (Lynx has them on the right). Calendar stays Monday first, 40 high cells and Playlog's selected and range colors (Lynx uses a near-black selection). The Lynx mode switcher is not a component: it was a demo control.
+- Figma: `DatePicker` gains `commit`; `DateRangePicker` gains `commit` and `showInputs`; new `DateTimeRangePicker` (`open`), and helper components `DateTextField` (`type`: date | datetime), `DateRangeInputs` (`type`), `DatePickerFooter` (`canApply`). The popover content is the `PopoverContent` slot; no new variables or text styles.
+- Vue (`packages/ui-vue`) is not updated yet; it follows in a later batch.
+
 ## Date: small screens
 
 - Popover at every width (agreed). A single month (312 wide) fits a 360 screen; the range picker falls back to one month below `md`. The playground shows the same Calendar inside a Drawer as a recipe for apps that prefer a bottom panel; the components do not switch on their own.
