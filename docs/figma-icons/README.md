@@ -1,5 +1,5 @@
 # Icon SVGs for Figma
 
-One SVG per icon (Tabler outline, MIT), 24x24, 2px stroke, `stroke="currentColor"`. File name = Playlog icon name = Figma variant `name`. Generated from `packages/tokens/icons/icon-data.ts`; do not edit by hand.
+Remix Icon v4.9.1 (Remix Icon License v1.0), 24x24, filled paths, `fill="currentColor"`. Two files per icon: `<name>.svg` (outline, Remix `-line`) and `<name>-fill.svg` (solid, Remix `-fill`, the active or selected state). File name = Playlog icon name. Generated from `packages/tokens/icons/icon-data.ts`; do not edit by hand.
 
-Import: drag the files into the Icon component set in Figma. After import, set the stroke to a variable (e.g. `ink-heading`), keep stroke width 2, and name each variant `name=<file name>`.
+Figma: one component set `Icon` with variant properties `name=<icon name>` and `filled=false|true`. Set the glyph fill to a variable (e.g. `foreground`); there is no stroke.

@@ -109,12 +109,12 @@ If one of these becomes a brand decision, promote it to a `--pl-` token in `toke
 ## Icons
 
 - Icons come from the `Icon` component only (`@workspace/ui/icons/icon`, `<Icon name="…" />`). No other icon library.
-- The icon set is Tabler Icons (outline, MIT, v3.59.0), 68 glyphs on a 24px grid. Every glyph renders as a 2px stroke with round caps and joins (`fill="none"`, `stroke="currentColor"`). Path data lives in `packages/tokens/icons/icon-data.ts` (shared by React and Vue; `packages/ui/src/icons/icon-data.ts` re-exports it). The license is in `packages/tokens/icons/LICENSE-tabler.md`. Icon names stay the Playlog names (for example `chart-line`, `trend-up`); the Tabler source name is a comment next to each entry.
-- Five glyphs are close matches, not identical to the earlier Playlog drawings: `whiteboard`, `time`, `chat-check`, `mail-fast`, `transfer`. `pen-tool` (Tabler `vector-bezier-2`), `monitor-play` (`device-tv-old`) and `play-circle` (`circle-play`) were swapped after review.
+- The icon set is Remix Icon (v4.9.1), 68 glyphs on a 24px grid. Glyphs are filled paths (`fill="currentColor"`, no stroke), so line weight scales with the rendered size (about 2px at 24, 1.67 at 20, 1.33 at 16). Every glyph has two drawings: `line` (outline, the default) and `fill` (solid), chosen with `<Icon name="…" filled />` for the active or selected state (for example a pressed thumbs-up, a starred item). Path data lives in `packages/tokens/icons/icon-data.ts` (shared by React and Vue; `packages/ui/src/icons/icon-data.ts` re-exports it). The license is in `packages/tokens/icons/LICENSE-remixicon.md` (Remix Icon License v1.0: fine inside a UI library or design system, not as a standalone icon pack; keep the license file with the data). Icon names stay the Playlog names (for example `chart-line`, `trend-up`); the Remix source name is a comment next to each entry (`<name>-line` and `<name>-fill`).
+- Close matches, not identical to the earlier drawings (pending review): `whiteboard` (`artboard`), `time` (`hourglass`), `mail-fast` (`mail-send`), `transfer` (`arrow-left-right`), `monitor-play` (`tv-2`), `monitor` (`computer`), `trend-up` (`stock`), `sidebar` (`layout-left`) and `package` (`box-3`).
 - Default size 20px in UI, 24px in navigation and empty states.
 - Color follows text: `ink-muted` beside labels, `ink-heading` for emphasis, `on-primary` inside primary buttons.
 - Pair icons with a text label, except universally known actions (close, search), which need an `aria-label`.
-- Missing a glyph? Ask first, then pick the matching Tabler outline icon (same 24px grid, 2px stroke) and add its path data to `icon-data.ts` with its Tabler name as a comment. Do not mix in another icon library.
+- Missing a glyph? Ask first, then pick the matching Remix Icon (`-line` and `-fill`, same 24px grid) and add both paths to `icon-data.ts` with the Remix name as a comment. Add icons only when a component needs them. Do not mix in another icon library.
 
 ## Content
 
