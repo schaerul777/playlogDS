@@ -16,6 +16,7 @@ import DisplaySection from "./sections/DisplaySection.vue"
 import Display2Section from "./sections/Display2Section.vue"
 import Display3Section from "./sections/Display3Section.vue"
 import Display4Section from "./sections/Display4Section.vue"
+import Display5Section from "./sections/Display5Section.vue"
 import OtpSection from "./sections/OtpSection.vue"
 import DrawerSection from "./sections/DrawerSection.vue"
 import DateSection from "./sections/DateSection.vue"
@@ -58,6 +59,7 @@ onMounted(() => apply(new URLSearchParams(location.search).get("theme") === "dar
     <Display2Section />
     <Display3Section />
     <Display4Section />
+    <Display5Section />
     <OtpSection />
     <DrawerSection />
     <DateSection />
