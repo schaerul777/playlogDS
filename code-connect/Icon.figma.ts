@@ -4,8 +4,8 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 
-// Every glyph is a variant of one set; `name` maps 1:1 to the Icon `name` prop (67 glyphs: 48 filled,
-// 5 design-system strokes and 14 approved extra strokes). Size and colour come from the parent component in code.
+// Every glyph is a variant of one set; `name` maps 1:1 to the Icon `name` prop (68 glyphs, Tabler Icons
+// outline, all drawn as 2px strokes). Size and colour come from the parent component in code.
 const name = instance.getEnum('name', {
   close: 'close',
   'chevron-down': 'chevron-down',
@@ -66,6 +66,7 @@ const name = instance.getEnum('name', {
   calculator: 'calculator',
   undo: 'undo',
   time: 'time',
+  monitor: 'monitor',
   'monitor-play': 'monitor-play',
   rocket: 'rocket',
   gauge: 'gauge',
