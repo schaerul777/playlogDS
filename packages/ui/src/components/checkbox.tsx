@@ -12,6 +12,8 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
         "hover:border-foreground",
         // Playlog: checked uses primary; hover uses primary-hover.
         "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-checked:hover:border-primary-hover data-checked:hover:bg-primary-hover",
+        // Playlog: indeterminate (partly selected parent in TreeSelect) looks like checked, with a minus.
+        "data-indeterminate:border-primary data-indeterminate:bg-primary data-indeterminate:text-primary-foreground data-indeterminate:hover:border-primary-hover data-indeterminate:hover:bg-primary-hover",
         // Playlog: focus ring from --pl-focus-ring-width / --pl-focus-ring-offset.
         "outline-none focus-visible:outline-(length:--pl-focus-ring-width) focus-visible:outline-offset-(--pl-focus-ring-offset) focus-visible:outline-solid focus-visible:outline-ring",
         // Playlog: disabled uses --pl-opacity-disabled.
@@ -26,7 +28,8 @@ function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
         data-slot="checkbox-indicator"
         className="grid place-content-center text-current transition-none [&>svg]:size-3.5"
       >
-        <Icon name="check" />
+        {/* Playlog: minus while indeterminate. */}
+        <Icon name={props.indeterminate ? "subtract" : "check"} />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
