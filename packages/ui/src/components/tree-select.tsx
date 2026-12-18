@@ -243,7 +243,7 @@ function TreeSelect({
         role="tree"
         aria-label={ariaLabel ?? allLabel}
         aria-multiselectable
-        className={cn("flex max-h-80 flex-col gap-0.5 overflow-y-auto overscroll-contain px-2 pb-2", !searchable && "pt-2")}
+        className={cn("flex max-h-80 flex-col gap-0.5 overflow-y-auto overscroll-contain px-3 pb-3", !searchable && "pt-3")}
       >
         {/* The "All" row: a single choice (radio look), selected while nothing else is. */}
         {!searching && (

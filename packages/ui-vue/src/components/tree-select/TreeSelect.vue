@@ -210,7 +210,7 @@ const rowClass = cn(
       role="tree"
       :aria-label="allLabel"
       aria-multiselectable="true"
-      :class="cn('flex max-h-80 flex-col gap-0.5 overflow-y-auto overscroll-contain px-2 pb-2', !searchable && 'pt-2')"
+      :class="cn('flex max-h-80 flex-col gap-0.5 overflow-y-auto overscroll-contain px-3 pb-3', !searchable && 'pt-3')"
     >
       <!-- The "All" row: a single choice (radio look), selected while nothing else is. -->
       <div

@@ -750,7 +750,7 @@ A composition (shadcn has no registry item for it): Input Group search, an "All"
 
 - Surface: none of its own. It sits in a Popover (`w-96 p-0`) or a Card. `TreeSelectFooter` adds the Apply footer: 1px `border` above, padding 12 16, summary left (14/20 `muted-foreground`), Cancel (Button `ghost`) and the action (Button `default`) right, as the Date Picker `apply` footer. The playground keeps a draft while the popover is open and discards it on Cancel.
 - Search: Input Group (40 high, `search` icon), padding 12 12 8.
-- Tree: padding 0 8 8, 2 between rows, max height 320 (extrapolated), then it scrolls.
+- Tree: padding 0 12 12, 2 between rows, max height 320 (extrapolated), then it scrolls.
 - Row: height 36 (extrapolated, fits the 18px box), radius 2 as menu items, gap 10, 14/20 `foreground`. Hover `accent` (surface-hover). Indent 12 + 24 per level (extrapolated). Truncates long labels.
 - Branch row: `chevron-right` 16 `muted-foreground`, rotated 90° when open at `--pl-duration-fast`. Leaves keep the 16px slot empty so boxes align.
 - Checkbox: the Checkbox component. A branch whose leaves are partly selected is indeterminate (`subtract` icon, `primary` fill, as checked). Ticking a branch selects all its leaves.
