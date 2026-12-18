@@ -47,3 +47,66 @@ export function getDefaultDateRangePresets(today: Date = new Date()): DateRangeP
   ]
 }
 
+
+// Playlog: Lynx import. Minute-granular shortcuts for the DateTime Range Picker; they end at `now`.
+export function getDefaultDateTimeRangePresets(now: Date = new Date()): DateRangePreset[] {
+  const ago = (minutes: number) => () => ({ from: new Date(now.getTime() - minutes * 60_000), to: new Date(now) })
+  return [
+    { label: "Last 30 minutes", range: ago(30) },
+    { label: "Last 1 hour", range: ago(60) },
+    { label: "Last 6 hours", range: ago(6 * 60) },
+    { label: "Last 12 hours", range: ago(12 * 60) },
+    { label: "Last 24 hours", range: ago(24 * 60) },
+    { label: "Last 7 days", range: ago(7 * 24 * 60) },
+    { label: "Last 30 days", range: ago(30 * 24 * 60) },
+  ]
+}
+
+/** `apply` keeps a draft and adds a Clear / Apply footer. `auto` (default) picks and closes. */
+export type CommitMode = "auto" | "apply"
+
+const pad = (n: number) => String(n).padStart(2, "0")
+
+/** `2026/11/19`, or `2026/11/19 14:30` with time; empty for no date. */
+export function formatInput(date: Date | undefined, withTime: boolean) {
+  if (!date) return ""
+  const day = `${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}`
+  return withTime ? `${day} ${pad(date.getHours())}:${pad(date.getMinutes())}` : day
+}
+
+/** "2026/11/19" or "2026/11/19 14:30" to a Date, or null when it is not a real date. */
+export function parseInput(text: string, withTime: boolean): Date | null {
+  const m = (withTime ? /^(\d{4})\/(\d{2})\/(\d{2}) (\d{2}):(\d{2})$/ : /^(\d{4})\/(\d{2})\/(\d{2})$/).exec(text.trim())
+  if (!m) return null
+  const [y, mo, d, h = 0, mi = 0] = m.slice(1).map(Number)
+  const date = new Date(y, mo - 1, d, h, mi)
+  const real = date.getFullYear() === y && date.getMonth() === mo - 1 && date.getDate() === d && h < 24 && mi < 60
+  return real ? date : null
+}
+
+/** The day `day` with the clock of `clock` (or the fallback hour and minute). */
+export function withClock(day: Date, clock: Date | undefined, fallbackH: number, fallbackM: number) {
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate(), clock?.getHours() ?? fallbackH, clock?.getMinutes() ?? fallbackM)
+}
+
+/** Props shared by the range pickers (Date Range and Date Time Range). */
+export type RangePickerProps = {
+  modelValue?: DateRange
+  defaultValue?: DateRange
+  id?: string
+  placeholder?: string
+  /** BCP 47 tag, for example `id-ID`. */
+  locale?: string
+  formatDate?: (date: Date) => string
+  minDate?: Date
+  maxDate?: Date
+  disabledDates?: DateMatcher
+  disabled?: boolean
+  invalid?: boolean
+  clearable?: boolean
+  size?: "default" | "sm"
+  class?: string
+  calendarProps?: Record<string, unknown>
+  /** Optional shortcuts in a column on the left, for example `getDefaultDateRangePresets()`. */
+  presets?: DateRangePreset[]
+}

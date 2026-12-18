@@ -1,5 +1,6 @@
 export { default as DatePicker } from "./DatePicker.vue"
 export { default as DatePickerTrigger } from "./DatePickerTrigger.vue"
 export { default as DateRangePicker } from "./DateRangePicker.vue"
-export { getDefaultDateRangePresets } from "./utils"
-export type { DateRange, DateRangePreset } from "./utils"
+export { default as DateTimeRangePicker } from "./DateTimeRangePicker.vue"
+export { getDefaultDateRangePresets, getDefaultDateTimeRangePresets } from "./utils"
+export type { CommitMode, DateRange, DateRangePreset } from "./utils"

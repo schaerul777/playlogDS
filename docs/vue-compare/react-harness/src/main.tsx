@@ -220,7 +220,7 @@ import {
 } from "@workspace/ui/components/drawer"
 import { id as idLocale } from "react-day-picker/locale"
 import { Calendar } from "@workspace/ui/components/calendar"
-import { DatePicker, DateRangePicker, getDefaultDateRangePresets, type DateRange } from "@workspace/ui/components/date-picker"
+import { DatePicker, DateRangePicker, DateTimeRangePicker, getDefaultDateRangePresets, getDefaultDateTimeRangePresets, type DateRange } from "@workspace/ui/components/date-picker"
 import { AreaChart } from "@workspace/ui/components/area-chart"
 import { BarChart } from "@workspace/ui/components/bar-chart"
 import { LineChart } from "@workspace/ui/components/line-chart"
@@ -2453,6 +2453,26 @@ function DateSection() {
       <Field>
         <FieldLabel htmlFor="dr-empty">Empty</FieldLabel>
         <DateRangePicker id="dr-empty" calendarProps={{ today: TODAY }} data-specimen="range-empty" />
+      </Field>
+    </div>
+
+    <h3 className="mt-4 text-h4 font-bold text-ink-heading">Apply footer and typed fields</h3>
+    <p className="text-caption text-muted-foreground">
+      The three Lynx modes. Single date and Date range use commit="apply": pick, then press Apply. Date range adds
+      show-inputs (START and END, YYYY/MM/DD). Date time range adds the time of day (YYYY/MM/DD HH:mm) and minute presets.
+    </p>
+    <div className="grid max-w-3xl gap-6 md:grid-cols-3">
+      <Field>
+        <FieldLabel htmlFor="da-single">Single date</FieldLabel>
+        <DatePicker id="da-single" commit="apply" calendarProps={{ today: TODAY }} data-specimen="apply-single" />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="da-range">Date range</FieldLabel>
+        <DateRangePicker id="da-range" commit="apply" showInputs presets={presets} placeholder="Select range" calendarProps={{ today: TODAY }} data-specimen="apply-range" />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="da-datetime">Date time range</FieldLabel>
+        <DateTimeRangePicker id="da-datetime" presets={getDefaultDateTimeRangePresets(new Date(2026, 10, 19, 14, 30))} calendarProps={{ today: TODAY }} data-specimen="apply-datetime" />
       </Field>
     </div>
   </section>
