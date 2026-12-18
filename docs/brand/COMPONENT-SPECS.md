@@ -225,6 +225,9 @@ Applies to Label, Field, Textarea, Input Group, Combobox, Native Select, Radio G
 - Popup: as the Select popup (`popover`, radius 4, padding 4, overlay shadow, items 32 high, `check` 8 from the right, fade at `--pl-duration-fast`).
 - Single and multiple selection (agreed). Multiple shows chips: height 22, radius 2, `muted` fill, 1px `border`, 12/16 semibold `foreground`, gap 4, with a 12px `close` remove button (agreed).
 - Empty: "No results" 14/20 `muted-foreground`, centred, padding 8 12 (agreed).
+- ComboboxItem `variant`: `default | checkbox`. `checkbox` is the multi-select row, as a Tree Select row: height 36, radius 2, padding 0 12, gap 10, 18px Checkbox look at the left (a picture of the selected state, the row owns selection), label `text-body-sm`, optional `count` at the right in `muted-foreground`. The `check` at the right is not shown.
+- Only (`checkbox` rows): hover or highlight swaps the count for "Only" (`pl-ink-heading`, semibold, underline on hover). It sets the value to just this item (React `onOnly`, Vue `show-only` and `@only`), and the popup stays open. Shows only when `onOnly` is given.
+- Figma: ComboboxItem has a `variant` property (`default | checkbox`); the `checkbox` variants have `count` text and states default, highlighted, selected, disabled.
 
 ## Native Select
 
