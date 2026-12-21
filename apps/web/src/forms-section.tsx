@@ -272,20 +272,30 @@ function CitiesMulti({
   invalid,
   value,
   onValueChange,
+  checkbox,
 }: {
   id: string
   invalid?: boolean
   value?: string[]
   onValueChange?: (v: string[]) => void
+  // Checkbox rows with a count and "Only" (the TreeSelect row look).
+  checkbox?: boolean
 }) {
   const anchor = useComboboxAnchor()
+  const [own, setOwn] = React.useState<string[]>(["Jakarta", "Surabaya"])
+  const controlled = value !== undefined || checkbox
+  const current = value ?? own
+  const change = (v: string[]) => {
+    setOwn(v)
+    onValueChange?.(v)
+  }
   return (
     <Combobox
       multiple
       items={CITIES}
-      value={value}
-      onValueChange={onValueChange ? (v) => onValueChange(v as string[]) : undefined}
-      defaultValue={value ? undefined : ["Jakarta", "Surabaya"]}
+      value={controlled ? current : undefined}
+      onValueChange={controlled ? (v) => change(v as string[]) : onValueChange ? (v) => onValueChange(v as string[]) : undefined}
+      defaultValue={controlled ? undefined : ["Jakarta", "Surabaya"]}
     >
       <ComboboxChips ref={anchor}>
         <ComboboxValue>
@@ -303,9 +313,21 @@ function CitiesMulti({
         <ComboboxEmpty>No results</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (
-            <ComboboxItem key={item} value={item}>
-              {item}
-            </ComboboxItem>
+            checkbox ? (
+              <ComboboxItem
+                key={item}
+                value={item}
+                variant="checkbox"
+                count={item.length * 137}
+                onOnly={() => change([item])}
+              >
+                {item}
+              </ComboboxItem>
+            ) : (
+              <ComboboxItem key={item} value={item}>
+                {item}
+              </ComboboxItem>
+            )
           )}
         </ComboboxList>
       </ComboboxContent>
@@ -338,6 +360,10 @@ function ComboboxSection() {
         <Field>
           <FieldLabel htmlFor={`${id}-b`}>Cities (multiple)</FieldLabel>
           <CitiesMulti id={`${id}-b`} />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor={`${id}-b2`}>Cities (checkbox rows, Only)</FieldLabel>
+          <CitiesMulti id={`${id}-b2`} checkbox />
         </Field>
         <Field data-invalid="true">
           <FieldLabel htmlFor={`${id}-c`}>Team</FieldLabel>

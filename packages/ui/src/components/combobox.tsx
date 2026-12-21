@@ -139,11 +139,80 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   )
 }
 
+type ComboboxItemProps = ComboboxPrimitive.Item.Props & {
+  // Playlog: "checkbox" is the multi-select row (Checkbox at the left, count and "Only" at the right), as TreeSelect rows.
+  variant?: "default" | "checkbox"
+  // Count shown at the right of a checkbox row; hover or focus swaps it for "Only".
+  count?: React.ReactNode
+  // Called by "Only". The caller sets the value to just this item. Without it, no "Only" shows.
+  onOnly?: () => void
+  onlyLabel?: string
+}
+
 function ComboboxItem({
   className,
   children,
+  variant = "default",
+  count,
+  onOnly,
+  onlyLabel = "Only",
   ...props
-}: ComboboxPrimitive.Item.Props) {
+}: ComboboxItemProps) {
+  if (variant === "checkbox") {
+    return (
+      <ComboboxPrimitive.Item
+        data-slot="combobox-item"
+        data-variant="checkbox"
+        className={cn(
+          // Playlog: checkbox row as TreeSelect rows. Height 36, radius 2, gap 10, 12 gutter; highlight accent.
+          "group/row relative flex h-9 w-full shrink-0 cursor-default items-center gap-2.5 rounded-sm px-3 text-body-sm text-foreground outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-(--pl-opacity-disabled)",
+          className
+        )}
+        {...props}
+      >
+        {/* Playlog: the row owns selection, so this box is only a picture of data-selected (same look as Checkbox). */}
+        <span
+          aria-hidden
+          data-slot="combobox-item-checkbox"
+          className="pointer-events-none flex size-4.5 shrink-0 items-center justify-center rounded-sm border-(length:--pl-checkbox-border-width) border-input bg-card text-transparent transition-colors duration-(--pl-duration-fast) ease-out group-data-[selected]/row:border-primary group-data-[selected]/row:bg-primary group-data-[selected]/row:text-primary-foreground"
+        >
+          <Icon name="check" className="size-3.5" />
+        </span>
+        <span className="min-w-0 flex-1 truncate">{children}</span>
+        {(count !== undefined || onOnly) && (
+          <span className="relative flex h-full shrink-0 items-center justify-end">
+            {count !== undefined && (
+              <span
+                className={cn(
+                  "pointer-events-none text-body-sm text-muted-foreground tabular-nums",
+                  onOnly && "group-data-[highlighted]/row:opacity-0"
+                )}
+              >
+                {count}
+              </span>
+            )}
+            {onOnly && (
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-label={`${onlyLabel} ${typeof children === "string" ? children : ""}`.trim()}
+                // Playlog: stop the row from toggling when "Only" is pressed.
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  onOnly()
+                }}
+                className="absolute right-0 hidden cursor-pointer rounded-xs px-1 text-body-sm font-semibold text-ink-heading group-data-[highlighted]/row:block hover:underline"
+              >
+                {onlyLabel}
+              </button>
+            )}
+          </span>
+        )}
+      </ComboboxPrimitive.Item>
+    )
+  }
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"

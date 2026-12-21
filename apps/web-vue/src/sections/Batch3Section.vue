@@ -19,6 +19,7 @@ import { Icon } from "@workspace/ui-vue/icons"
 
 const CITIES = ["Jakarta", "Bandung", "Surabaya", "Medan", "Makassar"]
 const multi = ref<string[]>(["Jakarta", "Surabaya"])
+const multiCheck = ref<string[]>(["Jakarta", "Surabaya"])
 const sizes = ["sm", "default", "lg"] as const
 </script>
 
@@ -101,6 +102,31 @@ const sizes = ["sm", "default", "lg"] as const
             <ComboboxEmpty>No results</ComboboxEmpty>
             <ComboboxList>
               <ComboboxItem v-for="city in CITIES" :key="city" :value="city">{{ city }}</ComboboxItem>
+            </ComboboxList>
+          </ComboboxContent>
+        </Combobox>
+      </Field>
+      <Field>
+        <FieldLabel for="cb-b2">Cities (checkbox rows, Only)</FieldLabel>
+        <Combobox v-model="multiCheck" multiple :reset-search-term-on-select="true">
+          <ComboboxChips>
+            <ComboboxChip v-for="v in multiCheck" :key="v" :value="v">{{ v }}</ComboboxChip>
+            <ComboboxChipsInput id="cb-b2" placeholder="Add city" />
+          </ComboboxChips>
+          <ComboboxContent>
+            <ComboboxEmpty>No results</ComboboxEmpty>
+            <ComboboxList>
+              <ComboboxItem
+                v-for="city in CITIES"
+                :key="city"
+                :value="city"
+                variant="checkbox"
+                :count="city.length * 137"
+                show-only
+                @only="multiCheck = [city]"
+              >
+                {{ city }}
+              </ComboboxItem>
             </ComboboxList>
           </ComboboxContent>
         </Combobox>
